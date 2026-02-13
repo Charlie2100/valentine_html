@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤ Per la mia Licia ❤</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Contenitore dei bottoni per allinearli perfettamente al centro all'inizio */
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            min-height: 60px; /* Mantiene lo spazio anche se il bottone se ne va */
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s; /* Transizione veloce per seguire il mouse */
+            font-weight: bold;
+        }
+
+        #btn-yes {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+            /* Inizialmente è statico, posizionato dal browser */
+            position: static; 
+            z-index: 1000;
+        }
+
+        #btn-no {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        /* Schermata Finale */
+        #final-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffebee;
+            z-index: 20;
+        }
+
+        .message-text {
+            color: #c2185b;
+            font-size: 2rem;
+            padding: 20px;
+            max-width: 800px;
+            line-height: 1.5;
+            animation: fadeIn 2s ease;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #880e4f;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animazione Cuori */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            animation: fall linear forwards;
+            top: -10vh; /* Partono da sopra lo schermo */
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); } /* Cadono fino a oltre il fondo */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container" id="question-screen">
+        <h1>Vuoi essere la mia valentina?</h1>
+        
+        <div class="buttons-container">
+            <button id="btn-yes">Sì</button>
+            <button id="btn-no">No</button>
+        </div>
+    </div>
+
+    <div id="final-message">
+        <div class="message-text">
+            Sei il mio amore, anche a 6000km di distanza.<br>
+            Ti amo.
+        </div>
+        <div class="signature">Tuo Claudio</div>
+    </div>
+
+    <script>
+        const btnYes = document.getElementById('btn-yes');
+        const questionScreen = document.getElementById('question-screen');
+        const finalMessage = document.getElementById('final-message');
+        const btnNo = document.getElementById('btn-no');
+
+        // Flag per controllare se il messaggio finale è già attivo
+        let isFinished = false;
+
+        // Funzione che incolla il bottone al mouse
+        document.addEventListener('mousemove', (e) => {
+            if (isFinished) return; // Se ha già cliccato, smette di seguire
+
+            // Appena muovi il mouse, cambiamo la posizione in 'fixed'
+            // così si stacca dal layout e segue le coordinate X e Y
+            btnYes.style.position = 'fixed';
+            btnYes.style.left = e.clientX + 'px';
+            btnYes.style.top = e.clientY + 'px';
+            
+            // Questo serve a centrare il bottone esattamente sulla punta del cursore
+            btnYes.style.transform = 'translate(-50%, -50%)'; 
+        });
+
+        // Gestione del click sul SI
+        btnYes.addEventListener('click', () => {
+            showFinalSurprise();
+        });
+
+        // Gestione del click sul NO
+        btnNo.addEventListener('click', () => {
+            alert("Riprova col tasto rosa! 😜");
+        });
+
+        function showFinalSurprise() {
+            isFinished = true;
+            
+            // Nascondi la domanda e i bottoni
+            questionScreen.style.display = 'none';
+            btnYes.style.display = 'none'; // Nascondiamo anche il bottone flottante
+            
+            // Mostra il messaggio finale
+            finalMessage.style.display = 'flex';
+            
+            // Fai piovere cuori
+            createHearts();
+        }
+
+        function createHearts() {
+            // Ho ridotto il tempo da 300ms a 100ms per averne molti di più
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Posizione orizzontale casuale
+                heart.style.left = Math.random() * 100 + 'vw';
+                
+                // Velocità di caduta variabile (tra 2 e 5 secondi)
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                
+                // Dimensione variabile
+                heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                
+                finalMessage.appendChild(heart);
+                
+                // Rimuovi il cuore dopo 5 secondi per pulizia
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 100); 
+        }
+    </script>
+</body>
+</html>
